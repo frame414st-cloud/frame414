@@ -18,8 +18,8 @@ const WorkPage: React.FC<Props> = ({ projects, content }) => {
       <div className="fixed inset-0 gradient-blur -z-10" />
       <PortfolioGrid 
         projects={projects} 
-        title="All Projects" 
-        subtitle={`${content.brandName}${content.brandAccent}가 걸어온 시각적 혁신의 기록입니다.`} 
+        title={content.work.title} 
+        subtitle={content.work.subtitle} 
       />
     </main>
   );

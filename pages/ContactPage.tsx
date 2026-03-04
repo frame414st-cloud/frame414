@@ -1,8 +1,13 @@
 
 import React, { useEffect } from 'react';
 import Contact from '../components/Contact';
+import { SiteContent } from '../types';
 
-const ContactPage: React.FC = () => {
+interface Props {
+  content: SiteContent;
+}
+
+const ContactPage: React.FC<Props> = ({ content }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -14,7 +19,7 @@ const ContactPage: React.FC = () => {
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">Contact Us</h1>
         <p className="text-xl text-gray-500 max-w-2xl font-light">혁신적인 비주얼을 향한 여정, 여기서 시작됩니다.</p>
       </div>
-      <Contact />
+      <Contact content={content.contact} />
     </main>
   );
 };

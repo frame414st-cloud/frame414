@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import LocalVideoPlayer from './LocalVideoPlayer';
 import { Project } from '../types';
 
 interface Props {
@@ -41,6 +42,7 @@ const PortfolioGrid: React.FC<Props> = ({ projects, title = "Selected Works", su
                   src={project.imageUrl} 
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                  referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
                   <span className="px-8 py-3 bg-white text-black font-bold uppercase tracking-[0.2em] text-xs scale-90 group-hover:scale-100 transition-transform duration-500">
@@ -84,12 +86,16 @@ const PortfolioGrid: React.FC<Props> = ({ projects, title = "Selected Works", su
             
             <div className="flex-1 bg-zinc-950 flex items-center justify-center overflow-hidden">
               {selectedProject.videoUrl ? (
-                <video 
-                  src={selectedProject.videoUrl} 
-                  className="w-full h-full object-contain"
-                  controls 
-                  autoPlay
-                />
+                <div className="w-full h-full">
+                  <LocalVideoPlayer
+                    url={selectedProject.videoUrl}
+                    width="100%"
+                    height="100%"
+                    controls
+                    playing
+                    className="react-player"
+                  />
+                </div>
               ) : (
                 <div className="text-gray-600 flex flex-col items-center gap-4">
                   <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>

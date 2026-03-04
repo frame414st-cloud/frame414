@@ -1,7 +1,9 @@
 
 import React, { useEffect, useState, useRef } from 'react';
+import LocalVideoPlayer from './LocalVideoPlayer';
 import { useNavigate } from 'react-router-dom';
 import { Project, SiteContent } from '../types';
+import { saveFile } from '../services/storageService';
 
 interface Props {
   projects: Project[];
@@ -32,9 +34,22 @@ const AdminDashboard: React.FC<Props> = ({ projects, onUpdate, content, onUpdate
     navigate('/admin');
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, type: 'imageUrl' | 'videoUrl') => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: 'imageUrl' | 'videoUrl') => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    // Use IndexedDB for larger files (videos) to avoid localStorage limits
+    if (file.size > 1024 * 1024 * 2) { // More than 2MB
+      try {
+        const fileId = `${Date.now()}-${file.name}`;
+        const localUrl = await saveFile(fileId, file);
+        setProjectFormData(prev => ({ ...prev, [type]: localUrl }));
+        return;
+      } catch (err) {
+        console.error('Failed to save to IndexedDB:', err);
+        alert('파일 저장에 실패했습니다. 용량이 너무 크거나 브라우저 설정에 문제가 있을 수 있습니다.');
+      }
+    }
 
     const reader = new FileReader();
     reader.onloadend = () => {
@@ -56,8 +71,22 @@ const AdminDashboard: React.FC<Props> = ({ projects, onUpdate, content, onUpdate
     setEditingId(null);
   };
 
-  const deleteProject = (id: string) => {
+  const deleteProject = async (id: string) => {
     if (window.confirm('정말로 이 프로젝트를 삭제하시겠습니까?')) {
+      const projectToDelete = projects.find(p => p.id === id);
+      
+      // Clean up IndexedDB if using local files
+      const { deleteFile } = await import('../services/storageService');
+      
+      if (projectToDelete?.videoUrl?.startsWith('local-file://')) {
+        const fileId = projectToDelete.videoUrl.replace('local-file://', '');
+        await deleteFile(fileId);
+      }
+      if (projectToDelete?.imageUrl?.startsWith('local-file://')) {
+        const fileId = projectToDelete.imageUrl.replace('local-file://', '');
+        await deleteFile(fileId);
+      }
+      
       const updated = projects.filter(p => p.id !== id);
       onUpdate(updated);
     }
@@ -246,6 +275,17 @@ const AdminDashboard: React.FC<Props> = ({ projects, onUpdate, content, onUpdate
                               onChange={e => setProjectFormData({...projectFormData, videoUrl: e.target.value})}
                               placeholder="Or paste Vimeo/YouTube URL..."
                             />
+                            {projectFormData.videoUrl && (
+                              <div className="mt-2 aspect-video bg-black border border-white/10 overflow-hidden">
+                                <LocalVideoPlayer
+                                  url={projectFormData.videoUrl}
+                                  width="100%"
+                                  height="100%"
+                                  controls
+                                  light={true}
+                                />
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>

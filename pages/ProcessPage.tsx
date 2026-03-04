@@ -25,7 +25,7 @@ const ProcessPage: React.FC<Props> = ({ content }) => {
         <div className="glass-card p-12 md:p-20 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 tracking-tight">당신의 아이디어를 실현할 준비가 되셨나요?</h2>
           <p className="text-gray-400 mb-10 max-w-xl mx-auto">
-            {content.brandName}{content.brandAccent}는 프로젝트의 규모에 상관없이 최상의 시각적 경험을 제공하기 위해 노력합니다. 
+            {content.siteName}는 프로젝트의 규모에 상관없이 최상의 시각적 경험을 제공하기 위해 노력합니다. 
             지금 바로 프로젝트의 첫 단추를 함께 끼워보세요.
           </p>
           <a href="#/contact" className="inline-block px-10 py-5 bg-blue-600 text-white font-bold uppercase tracking-widest hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/20">
