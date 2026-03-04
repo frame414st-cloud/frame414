@@ -1,8 +1,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { SiteContent } from '../types';
 
-const Navbar: React.FC = () => {
+interface Props {
+  content: SiteContent;
+}
+
+const Navbar: React.FC<Props> = ({ content }) => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -39,20 +44,28 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-6 flex justify-between items-center">
         <Link to="/" className="text-2xl font-bold tracking-tighter flex items-center gap-2 group">
           <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-sm font-black transition-transform group-hover:rotate-12">414</div>
-          <span className="tracking-widest">FRAME<span className="text-blue-600">414</span></span>
+          <span className="tracking-widest">{content.siteName}</span>
         </Link>
 
         {!isAdminPage && (
           <div className="hidden md:flex items-center gap-10">
-            <button onClick={() => scrollToSection('work')} className="text-sm font-medium transition-colors tracking-tight text-gray-400 hover:text-white uppercase tracking-widest">Work</button>
-            <button onClick={() => scrollToSection('service')} className="text-sm font-medium transition-colors tracking-tight text-gray-400 hover:text-white uppercase tracking-widest">Service</button>
-            <button onClick={() => scrollToSection('process')} className="text-sm font-medium transition-colors tracking-tight text-gray-400 hover:text-white uppercase tracking-widest">Process</button>
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              className="px-7 py-2.5 bg-white text-black text-sm font-bold tracking-tight transition-all rounded-sm border border-white hover:bg-transparent hover:text-white uppercase tracking-widest"
-            >
-              Contact
-            </button>
+            {content.work.visible !== false && (
+              <button onClick={() => scrollToSection('work')} className="text-sm font-medium transition-colors tracking-tight text-gray-400 hover:text-white tracking-widest">Work</button>
+            )}
+            {content.service.visible !== false && (
+              <button onClick={() => scrollToSection('service')} className="text-sm font-medium transition-colors tracking-tight text-gray-400 hover:text-white tracking-widest">Service</button>
+            )}
+            {content.process.visible !== false && (
+              <button onClick={() => scrollToSection('process')} className="text-sm font-medium transition-colors tracking-tight text-gray-400 hover:text-white tracking-widest">Process</button>
+            )}
+            {content.contact.visible !== false && (
+              <button 
+                onClick={() => scrollToSection('contact')} 
+                className="px-7 py-2.5 bg-white text-black text-sm font-bold tracking-tight transition-all rounded-sm border border-white hover:bg-transparent hover:text-white tracking-widest"
+              >
+                Contact
+              </button>
+            )}
           </div>
         )}
 

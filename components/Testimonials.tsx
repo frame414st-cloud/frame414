@@ -16,7 +16,7 @@ const Testimonials: React.FC = () => {
               </p>
               <div>
                 <span className="block font-bold text-white">{t.author}</span>
-                <span className="text-sm text-gray-500 uppercase tracking-widest">{t.company}</span>
+                <span className="text-sm text-gray-500 tracking-widest">{t.company}</span>
               </div>
             </div>
           ))}

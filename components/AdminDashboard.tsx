@@ -302,8 +302,25 @@ const AdminDashboard: React.FC<Props> = ({ projects, onUpdate, content, onUpdate
           <div className="glass-card p-10 space-y-10 border border-white/5">
             <div className="flex items-center justify-between border-b border-white/5 pb-6">
               <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500">Identity & Hero</h2>
+              <div className="flex items-center gap-3">
+                <span className="text-[9px] uppercase tracking-widest text-gray-500">Section Visibility</span>
+                <button 
+                  onClick={() => setSiteContentData({...siteContentData, hero: {...siteContentData.hero, visible: !siteContentData.hero.visible}})}
+                  className={`w-12 h-6 rounded-full transition-all relative ${siteContentData.hero.visible ? 'bg-blue-600' : 'bg-zinc-800'}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${siteContentData.hero.visible ? 'left-7' : 'left-1'}`} />
+                </button>
+              </div>
             </div>
             <div className="grid grid-cols-1 gap-8">
+              <div className="space-y-2">
+                <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Site Name (Logo)</label>
+                <input 
+                  className="w-full bg-black border border-white/10 p-4 text-sm focus:border-blue-500 outline-none transition-all"
+                  value={siteContentData.siteName}
+                  onChange={e => setSiteContentData({...siteContentData, siteName: e.target.value})}
+                />
+              </div>
               <div className="space-y-2">
                 <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Status Badge</label>
                 <input 
@@ -332,20 +349,31 @@ const AdminDashboard: React.FC<Props> = ({ projects, onUpdate, content, onUpdate
           </div>
 
           <div className="glass-card p-10 space-y-10 border border-white/5">
-            <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500 border-b border-white/5 pb-6">Work Overview</h2>
+            <div className="flex items-center justify-between border-b border-white/5 pb-6">
+              <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500">Work Overview</h2>
+              <div className="flex items-center gap-3">
+                <span className="text-[9px] uppercase tracking-widest text-gray-500">Section Visibility</span>
+                <button 
+                  onClick={() => setSiteContentData({...siteContentData, work: {...siteContentData.work, visible: !siteContentData.work.visible}})}
+                  className={`w-12 h-6 rounded-full transition-all relative ${siteContentData.work.visible ? 'bg-blue-600' : 'bg-zinc-800'}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${siteContentData.work.visible ? 'left-7' : 'left-1'}`} />
+                </button>
+              </div>
+            </div>
             <div className="grid grid-cols-1 gap-8">
               <div className="space-y-2">
                 <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Headline</label>
-                <input 
-                  className="w-full bg-black border border-white/10 p-4 text-sm focus:border-blue-500 outline-none"
+                <textarea 
+                  className="w-full bg-black border border-white/10 p-4 text-sm h-24 focus:border-blue-500 outline-none resize-none transition-all font-light"
                   value={siteContentData.work.title}
                   onChange={e => setSiteContentData({...siteContentData, work: {...siteContentData.work, title: e.target.value}})}
                 />
               </div>
               <div className="space-y-2">
                 <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Sub-headline</label>
-                <input 
-                  className="w-full bg-black border border-white/10 p-4 text-sm focus:border-blue-500 outline-none"
+                <textarea 
+                  className="w-full bg-black border border-white/10 p-4 text-sm h-24 focus:border-blue-500 outline-none resize-none transition-all font-light"
                   value={siteContentData.work.subtitle}
                   onChange={e => setSiteContentData({...siteContentData, work: {...siteContentData.work, subtitle: e.target.value}})}
                 />
@@ -353,7 +381,115 @@ const AdminDashboard: React.FC<Props> = ({ projects, onUpdate, content, onUpdate
             </div>
           </div>
 
-          {/* ... Other sections would follow same refined style ... */}
+          {/* Service Section */}
+          <div className="glass-card p-10 space-y-10 border border-white/5">
+            <div className="flex items-center justify-between border-b border-white/5 pb-6">
+              <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500">Service & Capabilities</h2>
+              <div className="flex items-center gap-3">
+                <span className="text-[9px] uppercase tracking-widest text-gray-500">Section Visibility</span>
+                <button 
+                  onClick={() => setSiteContentData({...siteContentData, service: {...siteContentData.service, visible: !siteContentData.service.visible}})}
+                  className={`w-12 h-6 rounded-full transition-all relative ${siteContentData.service.visible ? 'bg-blue-600' : 'bg-zinc-800'}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${siteContentData.service.visible ? 'left-7' : 'left-1'}`} />
+                </button>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-8">
+              <div className="space-y-2">
+                <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Headline</label>
+                <textarea 
+                  className="w-full bg-black border border-white/10 p-4 text-sm h-24 focus:border-blue-500 outline-none resize-none transition-all font-light"
+                  value={siteContentData.service.title}
+                  onChange={e => setSiteContentData({...siteContentData, service: {...siteContentData.service, title: e.target.value}})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Description</label>
+                <textarea 
+                  className="w-full bg-black border border-white/10 p-4 text-sm h-32 focus:border-blue-500 outline-none resize-none transition-all font-light"
+                  value={siteContentData.service.description}
+                  onChange={e => setSiteContentData({...siteContentData, service: {...siteContentData.service, description: e.target.value}})}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Process Section */}
+          <div className="glass-card p-10 space-y-10 border border-white/5">
+            <div className="flex items-center justify-between border-b border-white/5 pb-6">
+              <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500">Process</h2>
+              <div className="flex items-center gap-3">
+                <span className="text-[9px] uppercase tracking-widest text-gray-500">Section Visibility</span>
+                <button 
+                  onClick={() => setSiteContentData({...siteContentData, process: {...siteContentData.process, visible: !siteContentData.process.visible}})}
+                  className={`w-12 h-6 rounded-full transition-all relative ${siteContentData.process.visible ? 'bg-blue-600' : 'bg-zinc-800'}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${siteContentData.process.visible ? 'left-7' : 'left-1'}`} />
+                </button>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-8">
+              <div className="space-y-2">
+                <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Headline</label>
+                <textarea 
+                  className="w-full bg-black border border-white/10 p-4 text-sm h-24 focus:border-blue-500 outline-none resize-none transition-all font-light"
+                  value={siteContentData.process.title}
+                  onChange={e => setSiteContentData({...siteContentData, process: {...siteContentData.process, title: e.target.value}})}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Section */}
+          <div className="glass-card p-10 space-y-10 border border-white/5">
+            <div className="flex items-center justify-between border-b border-white/5 pb-6">
+              <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500">Contact</h2>
+              <div className="flex items-center gap-3">
+                <span className="text-[9px] uppercase tracking-widest text-gray-500">Section Visibility</span>
+                <button 
+                  onClick={() => setSiteContentData({...siteContentData, contact: {...siteContentData.contact, visible: !siteContentData.contact.visible}})}
+                  className={`w-12 h-6 rounded-full transition-all relative ${siteContentData.contact.visible ? 'bg-blue-600' : 'bg-zinc-800'}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${siteContentData.contact.visible ? 'left-7' : 'left-1'}`} />
+                </button>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-8">
+              <div className="space-y-2">
+                <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Headline</label>
+                <textarea 
+                  className="w-full bg-black border border-white/10 p-4 text-sm h-24 focus:border-blue-500 outline-none resize-none transition-all font-light"
+                  value={siteContentData.contact.title}
+                  onChange={e => setSiteContentData({...siteContentData, contact: {...siteContentData.contact, title: e.target.value}})}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="block text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold">Email</label>
+                <input 
+                  className="w-full bg-black border border-white/10 p-4 text-sm focus:border-blue-500 outline-none"
+                  value={siteContentData.contact.email}
+                  onChange={e => setSiteContentData({...siteContentData, contact: {...siteContentData.contact, email: e.target.value}})}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Testimonials Toggle */}
+          <div className="glass-card p-10 space-y-10 border border-white/5">
+            <div className="flex items-center justify-between border-b border-white/5 pb-6">
+              <h2 className="text-lg font-bold uppercase tracking-[0.3em] text-blue-500">Testimonials</h2>
+              <div className="flex items-center gap-3">
+                <span className="text-[9px] uppercase tracking-widest text-gray-500">Section Visibility</span>
+                <button 
+                  onClick={() => setSiteContentData({...siteContentData, testimonials: {visible: !siteContentData.testimonials.visible}})}
+                  className={`w-12 h-6 rounded-full transition-all relative ${siteContentData.testimonials.visible ? 'bg-blue-600' : 'bg-zinc-800'}`}
+                >
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${siteContentData.testimonials.visible ? 'left-7' : 'left-1'}`} />
+                </button>
+              </div>
+            </div>
+          </div>
 
           <div className="sticky bottom-10 flex justify-center z-20">
             <button 

@@ -41,7 +41,7 @@ const App: React.FC = () => {
   return (
     <HashRouter>
       <div className="min-h-screen bg-black text-white selection:bg-blue-600 selection:text-white flex flex-col">
-        <Navbar />
+        <Navbar content={siteContent} />
         <div className="flex-grow">
           <Routes>
             <Route path="/" element={<Home projects={projects} content={siteContent} />} />
@@ -64,7 +64,7 @@ const App: React.FC = () => {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
-        <Footer />
+        <Footer content={siteContent} />
       </div>
     </HashRouter>
   );

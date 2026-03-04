@@ -34,7 +34,7 @@ const About: React.FC<Props> = ({ content }) => {
             <h2 className="text-4xl md:text-5xl font-bold mb-8 tracking-tighter leading-tight whitespace-pre-line">
               {content.title}
             </h2>
-            <p className="text-gray-400 text-lg mb-8 leading-relaxed font-light">
+            <p className="text-gray-400 text-lg mb-8 leading-relaxed font-light whitespace-pre-line">
               {content.description}
             </p>
             
@@ -53,7 +53,7 @@ const About: React.FC<Props> = ({ content }) => {
                 <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-xs">Technology Stack</h4>
                 <div className="flex flex-wrap gap-2">
                   {tools.map(tool => (
-                    <span key={tool} className="px-3 py-1 bg-zinc-900 border border-white/10 text-[10px] uppercase tracking-widest text-gray-400 rounded-sm">
+                    <span key={tool} className="px-3 py-1 bg-zinc-900 border border-white/10 text-[10px] tracking-widest text-gray-400 rounded-sm">
                       {tool}
                     </span>
                   ))}

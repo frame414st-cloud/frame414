@@ -1,13 +1,14 @@
 
 import React, { useEffect } from 'react';
 import PortfolioGrid from '../components/PortfolioGrid';
-import { Project } from '../types';
+import { Project, SiteContent } from '../types';
 
 interface Props {
   projects: Project[];
+  content: SiteContent;
 }
 
-const WorkPage: React.FC<Props> = ({ projects }) => {
+const WorkPage: React.FC<Props> = ({ projects, content }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -18,7 +19,7 @@ const WorkPage: React.FC<Props> = ({ projects }) => {
       <PortfolioGrid 
         projects={projects} 
         title="All Projects" 
-        subtitle="Frame414가 걸어온 시각적 혁신의 기록입니다." 
+        subtitle={`${content.brandName}${content.brandAccent}가 걸어온 시각적 혁신의 기록입니다.`} 
       />
     </main>
   );

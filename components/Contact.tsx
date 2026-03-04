@@ -18,7 +18,7 @@ const Contact: React.FC<Props> = ({ content }) => {
           <div>
             <span className="text-blue-500 font-bold uppercase tracking-[0.2em] text-base mb-6 block">CONTACT</span>
             <h2 className="text-5xl md:text-7xl font-bold mb-8 tracking-tighter whitespace-pre-line">{content.title}</h2>
-            <p className="text-xl text-gray-400 font-light mb-12 max-w-md">
+            <p className="text-xl text-gray-400 font-light mb-12 max-w-md whitespace-pre-line">
               {content.description}
             </p>
             

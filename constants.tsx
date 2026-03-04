@@ -35,14 +35,17 @@ export const INITIAL_PROJECTS: Project[] = [
 ];
 
 export const INITIAL_CONTENT: SiteContent = {
+  siteName: 'FRAME414',
   hero: {
     badge: '신규 프로젝트 의뢰 가능 • 2024년 상반기',
     title: '상상을 넘어 움직이는 브랜딩.',
-    subtitle: '브랜드의 메시지를 몰입감 있는 3D 모션 그래픽으로 번역합니다. 제품 커머셜, 브랜드 필름, 하이엔드 비주얼 전문 스튜디오 Frame414입니다.'
+    subtitle: '브랜드의 메시지를 몰입감 있는 3D 모션 그래픽으로 번역합니다. 제품 커머셜, 브랜드 필름, 하이엔드 비주얼 전문 스튜디오 Frame414입니다.',
+    visible: true
   },
   work: {
     title: 'Selected Works',
-    subtitle: 'Frame414가 제안하는 가장 임팩트 있는 비주얼 솔루션입니다.'
+    subtitle: 'Frame414가 제안하는 가장 임팩트 있는 비주얼 솔루션입니다.',
+    visible: true
   },
   service: {
     title: '브랜드의 가치를 압도적인 시각 경험으로.',
@@ -54,7 +57,8 @@ export const INITIAL_CONTENT: SiteContent = {
       '브랜드 시네마틱 필름'
     ],
     projectsCount: '40+',
-    partnersCount: '12'
+    partnersCount: '12',
+    visible: true
   },
   process: {
     title: '예측 가능한 결과, 매끄러운 진행.',
@@ -63,13 +67,18 @@ export const INITIAL_CONTENT: SiteContent = {
       { title: '02 컨셉 개발', desc: '비전에 부합하는 무드보드, 스타일 프레임 및 시각적 언어를 개발합니다.' },
       { title: '03 3D 제작', desc: '모델링, 텍스처링, 라이팅 및 애니메이션 작업을 반복적인 피드백과 함께 진행합니다.' },
       { title: '04 최종 납품', desc: '컬러 그레이딩, 컴포지팅 및 고해상도 최종 렌더링을 통해 완성도를 높입니다.' }
-    ]
+    ],
+    visible: true
   },
   contact: {
     title: '함께 상징적인 결과물을 만듭니다.',
     description: '함께하고 싶은 프로젝트가 있으신가요? 현재 2024년 상반기 신규 의뢰를 접수 중입니다.',
     email: 'hello@frame414.com',
-    responseTime: '24시간 이내'
+    responseTime: '24시간 이내',
+    visible: true
+  },
+  testimonials: {
+    visible: true
   }
 };
 

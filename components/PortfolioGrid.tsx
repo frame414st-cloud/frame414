@@ -51,7 +51,7 @@ const PortfolioGrid: React.FC<Props> = ({ projects, title = "Selected Works", su
               <div className="flex justify-between items-start px-2">
                 <div>
                   <h3 className="text-2xl font-bold mb-2 group-hover:text-blue-500 transition-colors duration-300">{project.title}</h3>
-                  <div className="flex gap-3 text-xs text-gray-500 uppercase tracking-widest font-medium">
+                  <div className="flex gap-3 text-xs text-gray-500 tracking-widest font-medium">
                     <span>{project.category}</span>
                     <span className="text-blue-600">•</span>
                     <span>{project.year}</span>
@@ -100,9 +100,9 @@ const PortfolioGrid: React.FC<Props> = ({ projects, title = "Selected Works", su
 
             <div className="p-8 bg-zinc-900/50 flex flex-col md:flex-row justify-between gap-6 border-t border-white/5">
               <div className="max-w-xl">
-                <span className="text-blue-500 font-bold text-xs uppercase tracking-widest mb-2 block">{selectedProject.category}</span>
+                <span className="text-blue-500 font-bold text-xs tracking-widest mb-2 block">{selectedProject.category}</span>
                 <h2 className="text-3xl font-bold tracking-tight mb-4">{selectedProject.title}</h2>
-                <p className="text-gray-400 text-sm font-light leading-relaxed">{selectedProject.description}</p>
+                <p className="text-gray-400 text-sm font-light leading-relaxed whitespace-pre-line">{selectedProject.description}</p>
               </div>
               <div className="grid grid-cols-2 gap-x-12 gap-y-4 shrink-0">
                 <div>

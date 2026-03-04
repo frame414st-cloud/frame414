@@ -24,14 +24,17 @@ export interface ProcessStep {
 }
 
 export interface SiteContent {
+  siteName: string;
   hero: {
     badge: string;
     title: string;
     subtitle: string;
+    visible?: boolean;
   };
   work: {
     title: string;
     subtitle: string;
+    visible?: boolean;
   };
   service: {
     title: string;
@@ -39,16 +42,22 @@ export interface SiteContent {
     capabilities: string[];
     projectsCount: string;
     partnersCount: string;
+    visible?: boolean;
   };
   process: {
     title: string;
     steps: ProcessStep[];
+    visible?: boolean;
   };
   contact: {
     title: string;
     description: string;
     email: string;
     responseTime: string;
+    visible?: boolean;
+  };
+  testimonials: {
+    visible?: boolean;
   };
 }
 
